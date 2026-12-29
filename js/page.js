@@ -12,18 +12,21 @@ var CONTACT_EMAIL = '';
   }, { threshold: 0.12 });
   document.querySelectorAll('.rise').forEach(function (el) { seen.observe(el); });
 
-  // "Send a vehicle": the opening picture comes alive. The clip starts on the frame of the still and loads only when asked for.
-  // shortcut: every press plays the same crossing from the start, so the flywheel starts from the still's speed again; a live scene is the upgrade if pressing must add up.
-  var pass = document.getElementById('pass'), send = document.getElementById('send'), said = document.getElementById('said');
-  send.addEventListener('click', function () {
-    send.textContent = 'Loading…'; pass.currentTime = 0;
-    pass.play().catch(function () { send.textContent = 'Send a vehicle'; said.textContent = 'The clip could not be played.'; });
+  // The opening plays by itself and repeats. Its first frame is the still, so each round fades out to the still and starts again without a jump.
+  var pass = document.getElementById('pass'), hold = document.getElementById('hold'), halted = calm, inView = false;
+  var name = function () { hold.textContent = halted ? 'Play' : 'Pause'; };
+  var roll = function () {
+    if (halted || !inView) return;
+    pass.play().catch(function (e) { if (e.name === 'NotAllowedError') { halted = true; name(); } }); // a phone saving power may refuse; the button then says Play
+  };
+  pass.addEventListener('playing', function () { pass.classList.add('on'); });
+  pass.addEventListener('timeupdate', function () { if (pass.duration - pass.currentTime < 0.9) pass.classList.remove('on'); });
+  pass.addEventListener('ended', function () { setTimeout(function () { pass.currentTime = 0; roll(); }, 300); });
+  hold.addEventListener('click', function () { halted = !halted; name(); halted ? pass.pause() : roll(); });
+  addEventListener('load', function () { // text and pictures first, then the clip
+    new IntersectionObserver(function (entries) { inView = entries[0].isIntersecting; inView ? roll() : pass.pause(); }).observe(pass);
   });
-  pass.addEventListener('playing', function () {
-    pass.classList.add('on'); send.textContent = 'Send a vehicle';
-    said.textContent = 'Vehicles cross the deck. Each axle folds the fingers down and pushes the flywheel a little faster. Afterwards it keeps turning and slowly loses speed.';
-  });
-  pass.addEventListener('ended', function () { send.textContent = 'Send it again'; });
+  name();
 
   // Clips load and play only while on screen, each with its own button. The model's clips play once; the footage loops.
   document.querySelectorAll('.film video, .frame video').forEach(function (video) {
