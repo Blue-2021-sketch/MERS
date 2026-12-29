@@ -8,8 +8,8 @@ One static page. No build step and no outside server: everything it needs is in 
 
 **Contact address.** Set `CONTACT_EMAIL` at the top of `js/page.js`. Until then the page says that contact details will follow. With an address, the contact block shows two mail links that open the visitor's own mail program.
 
-**Sharing picture.** `media/share.jpg`. Once the site has its address, write the full address in front of it in the `og:image` line of `index.html`.
+**Sharing picture.** `media/share.jpg`. Its full address stands in the `og:image` line of `index.html`; change it there if the site moves.
 
-**Pictures and clips.** The model's pictures and clips in `media/` are rendered ahead of time; the page only shows them. Clips load when a visitor reaches them or presses "Send a vehicle".
+**Pictures and clips.** The model's pictures and clips in `media/` are rendered ahead of time; the page only shows them. The opening clip plays by itself and repeats; the others load when a visitor reaches them.
 
 Licences of the font and the sources of the surfaces: `LICENSES.txt`.

@@ -9,7 +9,6 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="BLUEVELOCITY: Turning Motion Into Energy.">
 <meta property="og:description" content="A flap in the road, pressed by passing wheels, turns a flywheel and a generator. The technology is under development.">
-<!-- sharing picture: once the site has its address, put the full address in front of media/share.jpg (some services need it) -->
 <meta property="og:image" content="https://blue-2021-sketch.github.io/MERS/media/share.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -41,7 +40,7 @@
       <source srcset="media/hero-1440.jpg 1440w, media/hero-1920.jpg 1920w" sizes="100vw">
       <img src="media/hero-1440.jpg" width="1440" height="900" fetchpriority="high" alt="The machine on a road at night: a steel deck with two rows of dark fingers, an open pit with gears, and a flywheel with ten holes between two cream posts. A car is about to drive over the deck.">
     </picture>
-    <!-- The crossing, rendered ahead from the motion model. It starts on the frame of the still, so the still comes alive. -->
+    <!-- The crossing, rendered ahead from the motion model. It plays by itself and repeats; the still shows until it runs. -->
     <video id="pass" muted playsinline preload="none" aria-hidden="true" tabindex="-1">
       <source media="(max-width: 899px)" src="media/hero-phone.mp4" type="video/mp4">
       <source src="media/hero.mp4" type="video/mp4">
@@ -53,10 +52,9 @@
     <h1>A flap in the road, pressed by passing wheels, turns a flywheel and a generator.</h1>
     <p class="lede">BLUEVELOCITY is developing road-integrated kinetic energy harvesting technology, with the vision of making roads part of the future energy ecosystem.</p>
     <div class="acts">
-      <button class="btn solid" id="send" type="button">Send a vehicle</button>
-      <a class="btn" href="#how">See how it works</a>
+      <a class="btn solid" href="#how">See how it works</a>
+      <button class="btn" id="hold" type="button" aria-label="Pause or play the opening clip">Pause</button>
     </div>
-    <p class="sr" id="said" role="status"></p>
   </div>
   <p class="sr">The picture shows a steel deck set into a road, with two rows of dark fingers standing up through it. When a vehicle crosses, each axle folds the fingers down. Under the road they swing a quarter gear, gears speed the turn up, and a flywheel beside the road starts to turn, together with a generator on the same axle. A small lamp at the foot of the stand glows brighter as the flywheel turns faster, and fades as it slows.</p>
 </header>
@@ -179,6 +177,22 @@
       <li class="rise"><h3>Roadside lighting</h3><p>Exploring localised generation to support roadside electrical systems.</p></li>
       <li class="rise"><h3>Smart transportation</h3><p>Potential integration with future intelligent road infrastructure.</p></li>
       <li class="rise"><h3>Commercial infrastructure</h3><p>Exploring suitable parking facilities, controlled-access roads and other managed vehicle-movement environments.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec fields" id="fields">
+  <div class="wrap two">
+    <div>
+      <p class="label">Why Bluevelocity</p>
+      <h2>Five fields meet in one machine.</h2>
+    </div>
+    <ul class="uses">
+      <li class="rise"><h3>Mechanical engineering</h3><p>A flap, gears and a flywheel that work inside a road.</p></li>
+      <li class="rise"><h3>Kinetic energy harvesting</h3><p>Every axle that crosses gives the flywheel one push.</p></li>
+      <li class="rise"><h3>Energy conversion</h3><p>The flywheel turns a generator on the same axle.</p></li>
+      <li class="rise"><h3>Electrical storage</h3><p>A later step, to keep energy until it is needed.</p></li>
+      <li class="rise"><h3>Infrastructure thinking</h3><p>Location, engineering, safety and regulation decide where it can be used.</p></li>
     </ul>
   </div>
 </section>
