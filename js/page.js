@@ -1,6 +1,6 @@
 // The contact address goes here, and only here. Example: var CONTACT_EMAIL = 'name@example.com';
 // While it is empty the page says that contact details will follow.
-var CONTACT_EMAIL = '';
+var CONTACT_EMAIL = 'bluevelocity2021.org@gmail.com';
 
 (function () {
   var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -48,9 +48,8 @@ var CONTACT_EMAIL = '';
       var a = document.createElement('a'); a.className = 'btn' + (solid ? ' solid' : ''); a.textContent = text;
       a.href = 'mailto:' + CONTACT_EMAIL + '?subject=' + encodeURIComponent(subject); return a;
     };
-    var row = document.createElement('div'), line = document.createElement('p');
+    var row = document.createElement('div');
     row.className = 'acts'; row.append(link('Partner with us', 'Partnership enquiry', true), link('Contact us', 'Enquiry', false));
-    line.textContent = CONTACT_EMAIL;
-    reach.replaceChildren(row, line);
+    reach.replaceChildren(row);
   }
 })();
